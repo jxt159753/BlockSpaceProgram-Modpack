@@ -1,0 +1,81 @@
+name: 构建与发布整合包
+
+on:
+  pull_request:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: 核对版本与更新日志
+        id: version
+        shell: bash
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pack.toml", "rb"))["version"])')
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo 'pack.toml 的版本号应为 X.Y.Z' >&2
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "标签 $GITHUB_REF_NAME 与 pack.toml 的版本 $version 不一致" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          awk -v version="$version" '
+            /^## / { current = ($0 == "## " version); next }
+            current { print; if (NF) found = 1 }
+            END { exit !found }
+          ' CHANGELOG.md > dist/release-notes.md
+          echo "file=BlockSpaceProgram-$version.mrpack" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.24.6'
+          cache: false
+      - name: 导出并核对整合包
+        shell: bash
+        env:
+          PACK_FILE: ${{ steps.version.outputs.file }}
+        run: |
+          go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
+          packwiz="$(go env GOPATH)/bin/packwiz"
+          "$packwiz" refresh
+          git diff --exit-code -- pack.toml index.toml
+          "$packwiz" modrinth export --restrictDomains -o "dist/$PACK_FILE"
+          python3 scripts/verify_mrpack.py "dist/$PACK_FILE"
+          cd dist
+          sha256sum "$PACK_FILE" > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: modpack
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: modpack
+      - name: 发布 GitHub alpha 预发行版
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" "BlockSpaceProgram-${GITHUB_REF_NAME#v}.mrpack" SHA256SUMS \
+            --verify-tag --prerelease --title "$GITHUB_REF_NAME (alpha)" --notes-file release-notes.md
