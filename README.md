@@ -18,7 +18,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 
 ## 安装
 
-从 GitHub Releases 下载 0.1.0 alpha 的 `BlockSpaceProgram-0.1.0.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。给实例选用 64 位 Java 21。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases)
+从 GitHub Releases 下载 0.1.0 alpha 的 `BlockSpaceProgram-0.1.0.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。客户端请选择带桌面组件的 64 位 Java 21，例如 Temurin 21。遥远地平线读取云纹理时会使用 Java AWT。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases) · [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21)
 
 | 启动器 | 导入方法 |
 | --- | --- |
