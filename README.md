@@ -18,7 +18,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 
 ## 安装
 
-整合包尚未发布。0.1.0 沙盒版将以 Modrinth 整合包（`.mrpack`）发布到 GitHub Release，各启动器的导入方法随发布补充（#1）。
+整合包尚未发布。0.1.0 沙盒版会导出为 Modrinth 格式的整合包（`.mrpack`），先放在本仓库的 GitHub Release。其他发布平台到时再选。各启动器的导入方法随发布补充（#1）。
 
 开发版可以在 Prism Launcher 中用 packwiz-installer 同步。以下步骤尚未在本整合包上实测。
 
@@ -68,7 +68,6 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | --- | --- | --- | --- | --- | --- | --- |
 | [AppleSkin](https://modrinth.com/mod/appleskin/version/uAKA6Laj) | 3.0.9 | 显示食物的饱和度 | Unlicense | 自带 | 双端 | Modrinth |
 | [Better Advanced Tooltips](https://modrinth.com/mod/better-advanced-tooltips/version/uPFbnD32) | 2101.1.0-build.5 | 在高级提示框（F3+H）中显示物品的标签和组件 | MIT | 缺 | 双端 | Modrinth |
-| [EMI](https://modrinth.com/mod/emi/version/5sIPA1To) | 1.1.24 | 配方查看。#1 要求与 JEI 二选一 | MIT | 自带 | 双端 | Modrinth |
 | [Jade](https://modrinth.com/mod/jade/version/eYz2YBGT) | 15.10.6 | 显示准星所指方块的信息 | CC BY-NC-SA 4.0 | 自带 | 双端 | Modrinth |
 | [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) | 19.76.1.484 | 配方查看 | MIT | 自带 | 双端 | Modrinth |
 | [MezzConfig](https://modrinth.com/mod/mezzconfig/version/V6oWFnxW) | 0.7.1 | JEI 的前置 | MIT | 自带 | 双端 | Modrinth |
@@ -96,9 +95,9 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 
 ## 状态
 
-整合包尚未发布。清单、打包和 0.1.0 沙盒版的发布在 #1 中跟进。现在的清单取自维护者的 Prism 实例，与 #1 的目标还有几处差异，例如 7 个模组来自 CurseForge，JEI 与 EMI 同时在清单中。完整列表见 #1 的「验收记录」。 [整合包清单、打包与发布 #1](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/1)
+整合包尚未发布。清单、打包和 0.1.0 沙盒版的发布在 #1 中跟进。现在的清单取自维护者的 Prism 实例，与 #1 的目标还有几处差异，例如 7 个模组来自 CurseForge。完整列表见 #1 的「验收记录」。 [整合包清单、打包与发布 #1](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/1)
 
-自制模组的 Modrinth 项目正在审核，清单暂时引用 GitHub Release 的 0.2.0。
+清单引用自制模组在 GitHub Release 上的公开版本，目前是 0.2.0。自制模组不定期更新，整合包与它并行开发，按需升级引用的版本。
 
 ## Iris 光影
 

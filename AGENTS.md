@@ -25,8 +25,10 @@
 ### 清单
 
 - 清单使用 packwiz 格式。`pack.toml` 和 `index.toml` 放在仓库根目录，每个模组一个 `mods/<slug>.pw.toml`。
-- 仓库不提交模组 JAR。发布的 `.mrpack` 也不把第三方 JAR 放进 `overrides/`。模组只通过 `.pw.toml` 引用官方下载地址和哈希。
-- 模组优先引用 Modrinth 上的文件。上传到 Modrinth 的 `.mrpack` 只允许 `cdn.modrinth.com`、`github.com`、`raw.githubusercontent.com` 和 `gitlab.com` 的下载地址。自制模组在 Modrinth 审核通过前，引用 GitHub Release 的地址。只在 CurseForge 上的模组怎么处理由 #8 决定，决定之前不再新增 CurseForge 来源的模组。
+- 仓库不提交模组 JAR。任何格式的发布包都不把第三方 JAR 放进 `overrides/`。模组只通过 `.pw.toml` 引用官方下载地址和哈希。
+- 发布平台尚未选定，可能是 GitHub Release、Modrinth 或其他平台，由维护者在发布前决定。清单保持与平台无关。packwiz 能从同一份清单导出 Modrinth 格式（`packwiz modrinth export`）和 CurseForge 格式（`packwiz curseforge export`）。
+- 新增模组时，优先选同时在 Modrinth 和 CurseForge 上的模组，引用 Modrinth 上的文件。上传到 Modrinth 的 `.mrpack` 只允许 `cdn.modrinth.com`、`github.com`、`raw.githubusercontent.com` 和 `gitlab.com` 的下载地址。CurseForge 整合包对非 CurseForge 文件的要求尚未验证。
+- 只在 CurseForge 上的模组会限制可选的平台。新增这类模组前，先在 issue 中确认。任务模组的选择见 #8。
 - `.pw.toml` 的 `side` 要按模组 JAR 中 `neoforge.mods.toml` 声明的依赖核对，不直接采用 Prism 或 Modrinth 页面的标注。Prism 曾把 FTB Quests、FTB Library 和 FTB Teams 标成 `server`，这样客户端不会安装它们。客户端专用的模组标为 `client`，不进服务端包。
 - 改动任何文件后，都要重算 `index.toml` 和 `pack.toml` 中的索引哈希（`packwiz refresh`）。
 - `.gitattributes` 关闭了换行符转换。packwiz 按文件字节计算哈希，不要改动这一项。
@@ -54,6 +56,10 @@
 - 自制模组的数值和内容用同 ID 的数据包或配置覆盖，不修改自制模组的 JAR。例如卫星地形用数据包覆盖 `data/blockspaceprogram/dimension/moon.json`（#2）。
 - 脚本、任务和数据包直接引用自制模组的注册 ID。这些 ID 确定后不改名。
 - 自制模组的验收不依赖整合包。整合包实例上的复测写在本仓库的 issue 里，例如 #6。
+- 自制模组不定期更新，整合包与它并行开发。清单只引用自制模组已公开发布的版本，目前是 GitHub Release 上的文件。
+- 维护者的 Prism 实例可以装自制模组的本地测试构建。本地构建不进清单，同步时也不覆盖 `mods/blockspaceprogram.pw.toml`。
+- 升级自制模组的版本时单独开一个 PR。PR 中写明新版本里影响整合包的改动，例如新增或改名的配置项、数据包路径和 KubeJS 事件，并在整合包实例上复测受影响的功能。
+- 整合包需要自制模组尚未发布的功能时，在 issue 的依赖中写明自制模组的 issue，等包含它的版本发布后再升级清单。
 
 ### 多语言
 
@@ -87,7 +93,7 @@
 
 ### 验证
 
-- 改动清单后重算索引，再用 `packwiz modrinth export` 导出。导出的 `.mrpack` 中不能有第三方 JAR 进入 `overrides/`。
+- 改动清单后重算索引，再用 `packwiz modrinth export` 导出。选定的平台包括 CurseForge 时，也用 `packwiz curseforge export` 导出。导出的包中不能有第三方 JAR 进入 `overrides/`。
 - 客户端：在全新的 Prism 实例中导入导出的 `.mrpack`，客户端能启动并进入世界，日志中没有缺失依赖或版本冲突的报错。
 - 涉及服务端的改动在专用服上实测。运行端标为 `client` 的模组不能出现在服务端。
 - 写明实测环境：整合包的版本或提交，以及 Minecraft、NeoForge 和相关模组的版本。
