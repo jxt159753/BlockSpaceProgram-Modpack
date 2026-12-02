@@ -1,0 +1,8 @@
+name = "BlockSpaceProgram"
+filename = "blockspaceprogram-0.2.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/jxt159753/BlockSpaceProgram/releases/download/v0.2.0/blockspaceprogram-0.2.0.jar"
+hash-format = "sha512"
+hash = "b02cb6c6fe08eaf7a4c0a1af5d19153e682845804c08aa1240c48bb185923b2ac47c395ede2a911f03a0a75abb0e7d14479ab1c898fb402d73dd71b4e2d57a66"

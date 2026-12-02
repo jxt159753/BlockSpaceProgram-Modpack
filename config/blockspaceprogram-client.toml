@@ -1,0 +1,7 @@
+[camera]
+	#Enable camera shake from engines, aerodynamic pressure and ship explosions.
+	shake_enabled = true
+	#Multiplier for camera shake amplitude.
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	shake_strength = 1.0

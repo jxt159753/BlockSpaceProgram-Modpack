@@ -1,0 +1,10 @@
+# 仓库文件，不属于游戏目录
+README.md
+LICENSE
+AGENTS.md
+CLAUDE.md
+CHANGELOG.md
+docs/
+experiments/
+scripts/
+.github/
