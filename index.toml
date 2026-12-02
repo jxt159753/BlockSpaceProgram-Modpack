@@ -21,6 +21,11 @@ hash = "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404"
 metafile = true
 
 [[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "6d37de7b436e094a7834d51b5d9d803653ab445e1041853f32a61599b054c7bf"
+metafile = true
+
+[[files]]
 file = "mods/iris.pw.toml"
 hash = "511d7df1f18f5e72778309cfc109c9a0cfc153ce37b700d16cc299a912b4b117"
 metafile = true

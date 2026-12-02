@@ -64,6 +64,9 @@ def jar_side(jar):
     except (OSError, KeyError, ValueError, zipfile.BadZipFile):
         return None
 
+    mods = metadata.get("mods", [])
+    if mods and all(str(mod.get("clientSideOnly")).lower() == "true" for mod in mods):
+        return "client"
     sides = {
         dependency["side"].lower()
         for dependencies in metadata.get("dependencies", {}).values()

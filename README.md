@@ -27,6 +27,8 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | [HMCL](https://hmcl.huangyuhui.net/) | 打开「下载」→「整合包」→「安装整合包」→「从本地文件导入」，选择 `.mrpack` 后启动新实例。 |
 | [PCL2](https://github.com/Meloong-Git/PCL) | 将 `.mrpack` 拖入主窗口，确认安装整合包，选择新建的版本并启动。 |
 
+Prism 会提示整合包含有来自 GitHub Release 的自制模组。核对提示中的 `blockspaceprogram-0.3.0.jar` 与本版清单后继续。 [BlockSpaceProgram 0.3.0 发布](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.3.0)
+
 Iris 是客户端可选项。导入时可跳过 Iris。启动器默认安装了 Iris 时，也可以在实例的模组列表里将它停用。Sodium 用于基础渲染优化。光影包需自行安装，兼容细节见「Iris 光影」。
 
 Alpha 存档请单独备份。加入母星环绕后，需要新建存档才能使用环绕地形。造第一艘船可参考自制模组的玩家 Wiki。 [玩家 Wiki](https://github.com/jxt159753/BlockSpaceProgram/wiki) · [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2)
@@ -66,6 +68,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 | [Controlling](https://modrinth.com/mod/controlling/version/oxEkNE0l) | 19.0.7 | 搜索飞控按键并定位与其他模组的按键冲突 | MIT | 自带 | 客户端 | Modrinth |
 | [Searchables](https://modrinth.com/mod/searchables/version/iEE85X0w) | 1.0.2 | Controlling 的前置 | MIT | 自带 | 客户端 | Modrinth |
 | [Sodium](https://modrinth.com/mod/sodium/version/uMOpc5uV) | 0.8.13 | 优化地形渲染，降低飞行时的渲染开销 | PolyForm Shield 1.0.0 | 缺 | 客户端 | Modrinth |
+| [Distant Horizons（遥远地平线）](https://modrinth.com/mod/distanthorizons/version/9w34y8ai) | 3.3.3 | 渲染远景地形，让升空时的远景逐渐过渡到星球球面 | LGPL-3.0-only | 缺 | 客户端 | Modrinth |
 | [Iris](https://modrinth.com/mod/iris/version/KduFYu4t) | 1.8.14-beta.1 | 可选光影支持，供光影环境的飞行反馈使用 | LGPL-3.0-only | 自带 | 客户端 | Modrinth |
 
 ## 配置
@@ -92,6 +95,10 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 实测使用 Minecraft 1.21.1、NeoForge 21.1.267、Sable 2.0.6 专用服。客户端使用 Sodium 0.8.13 和 Iris 1.8.14-beta.1。 [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined) · [BSL 10.1.3](https://modrinth.com/shader/bsl-shaders/version/10.1.3)
 
+## 遥远地平线
+
+遥远地平线随客户端安装。升空时，远景会逐渐融入自制模组绘制的星球球面。可在客户端调节远景距离。使用 Iris 光影时，选用支持遥远地平线的光影包。卫星低处的远景可能出现蓝点，来自远景生成时填入的水。 [渲染联动与已知限制](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.3.0/docs/sky.md#distant-horizons)
+
 ## 参与开发
 
 issue、分支、提交和 PR 的要求见项目约定。导出、验收和打标签见发布说明。 [AGENTS.md](AGENTS.md) · [发布说明](docs/release.md) · [更新日志](CHANGELOG.md)
@@ -106,7 +113,7 @@ python scripts/sync_prism.py "C:\PrismLauncher\instances\BlockSpaceProgram" --de
 python scripts/sync_prism.py --bsp-version 0.3.0
 ```
 
-实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖声明核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。自制模组只通过 `--bsp-version` 更新。该命令下载 GitHub Release 的正式 JAR、核对并写入哈希。两种操作都会运行 `packwiz refresh`。
+实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖和客户端限制核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。自制模组只通过 `--bsp-version` 更新。该命令下载 GitHub Release 的正式 JAR、核对并写入哈希。两种操作都会运行 `packwiz refresh`。
 
 `--defaults` 指向用相同版本生成的默认 `config/`，用于跳过未改动的配置。省略时，脚本同步允许入库的配置，由维护者核对差异。提交前检查 `git diff`，只保留有试玩理由的非默认配置，并在本文的「配置」一节记录。 [不进仓库的内容](AGENTS.md#不进仓库的内容)
 
