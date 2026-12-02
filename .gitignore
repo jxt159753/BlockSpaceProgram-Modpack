@@ -1,6 +1,9 @@
 # packwiz 导出的整合包
 *.mrpack
 /*.zip
+/dist/
+*.jar
 # 放在仓库里的 packwiz 可执行文件
 /packwiz
 /packwiz.exe
+__pycache__/
