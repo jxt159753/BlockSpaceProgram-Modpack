@@ -12,6 +12,7 @@ import zipfile
 
 
 ALLOWED_HOSTS = {"cdn.modrinth.com", "github.com", "raw.githubusercontent.com", "gitlab.com"}
+CURSEFORGE_DOWNLOAD_HOSTS = {"edge.forgecdn.net", "mediafilez.forgecdn.net"}
 
 
 def require(condition, message):
@@ -57,9 +58,20 @@ def verify(archive, repo):
     for path, mod in expected.items():
         item = files[path]
         download = mod["download"]
-        url = download["url"]
+        url = download.get("url")
+        require(isinstance(url, str), f"清单须记录官方下载地址，不能把模组嵌入覆盖文件：{path}")
         host = urlsplit(url)
-        require(host.scheme == "https" and host.netloc in ALLOWED_HOSTS, f"下载地址不在白名单：{path}")
+        curseforge = mod.get("update", {}).get("curseforge")
+        if curseforge is not None:
+            project_id, file_id = curseforge["project-id"], curseforge["file-id"]
+            require(isinstance(project_id, int) and project_id > 0
+                    and isinstance(file_id, int) and file_id > 0, f"CurseForge 标识无效：{path}")
+            expected_path = f"/files/{file_id // 1000}/{file_id % 1000}/{mod['filename']}"
+            require(host.scheme == "https" and host.netloc in CURSEFORGE_DOWNLOAD_HOSTS
+                    and unquote(host.path) == expected_path and not host.query and not host.fragment,
+                    f"下载地址与 CurseForge 文件不一致：{path}")
+        else:
+            require(host.scheme == "https" and host.netloc in ALLOWED_HOSTS, f"下载地址不在白名单：{path}")
         require([unquote(url)] == [unquote(value) for value in item["downloads"]], f"下载地址不符：{path}")
         require(item["fileSize"] > 0, f"模组大小无效：{path}")
         for algo, length in (("sha1", 40), ("sha512", 128)):

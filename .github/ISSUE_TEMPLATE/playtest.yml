@@ -1,0 +1,78 @@
+name: 内测反馈
+description: 报告沙盒内测版的问题，并提供复现步骤与日志。
+title: "[内测反馈] "
+labels: ["内测反馈"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请填写实际使用的版本和环境。上传 `logs/latest.log`；崩溃时另附 `crash-reports/` 中对应的报告。
+  - type: input
+    id: pack_version
+    attributes:
+      label: 整合包版本
+      placeholder: 例如 0.2.0 alpha；使用 Actions 产物时请附提交编号
+    validations:
+      required: true
+  - type: input
+    id: launcher
+    attributes:
+      label: 启动器
+      placeholder: 例如 Prism Launcher、HMCL 或 PCL2，并注明版本
+    validations:
+      required: true
+  - type: input
+    id: operating_system
+    attributes:
+      label: 操作系统
+      placeholder: 例如 Windows 11 24H2、macOS 15 或 Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: graphics
+    attributes:
+      label: 显卡与驱动
+      placeholder: 填写显卡型号和驱动版本
+    validations:
+      required: true
+  - type: dropdown
+    id: game_mode
+    attributes:
+      label: 游戏模式
+      options:
+        - 单人存档
+        - 专用服
+    validations:
+      required: true
+  - type: input
+    id: input_method
+    attributes:
+      label: 输入法（选填）
+      placeholder: 例如微软拼音中文状态、小狼毫或 fcitx5-rime；可附输入法设置
+  - type: textarea
+    id: shaders
+    attributes:
+      label: Iris 与光影（选填）
+      description: 是否启用 Iris？使用光影时请填写光影包名称和版本。
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 说明怎样触发问题、预期发生什么、实际发生什么；如果改过清单或配置，请一并说明。
+      placeholder: |
+        1. 新建存档或连接专用服……
+        2. ……
+        预期：……
+        实际：……
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与崩溃报告
+      description: 将实例的 logs/latest.log 拖到这里上传；崩溃时另传 crash-reports/ 中对应的报告。专用服问题请同时附客户端和服务端日志。
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图（选填）
+      description: 可将截图拖到这里上传，标出出现问题的界面或飞船。
