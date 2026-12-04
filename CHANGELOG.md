@@ -1,5 +1,9 @@
 # 更新日志
 
+## 0.2.0
+
+- 自制模组升级到 [BlockSpaceProgram 0.4.0](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)。模板零件取代玩家烘焙，可在装配台直接编辑船体、覆盖和拼接蓝图。
+
 ## 0.1.0
 
 - 首个沙盒 alpha。使用原版材料合成设施和零件，组装飞船、从发射台起飞并探索轨道层。

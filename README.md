@@ -1,6 +1,6 @@
 # BlockSpaceProgram 整合包
 
-BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整合包，基于 Minecraft 1.21.1 和 NeoForge。玩家把方块结构制成零件，组装飞船，并在天体附近的飞行模拟与轨道传播之间切换。工业、物理、任务和地形优先采用现有模组，现有模组覆盖不到的部分由自制模组补齐。 [项目路线图](https://github.com/jxt159753/BlockSpaceProgram/issues/24) · [自制模组仓库](https://github.com/jxt159753/BlockSpaceProgram)
+BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整合包，基于 Minecraft 1.21.1 和 NeoForge。玩家用船体方块和模板零件组装飞船，也可在装配台直接编辑船体、覆盖和拼接蓝图，并在天体附近的飞行模拟与轨道传播之间切换。工业、物理、任务和地形优先采用现有模组，现有模组覆盖不到的部分由自制模组补齐。 [项目路线图](https://github.com/jxt159753/BlockSpaceProgram/issues/24) · [自制模组仓库](https://github.com/jxt159753/BlockSpaceProgram)
 
 本仓库用 packwiz 维护整合包清单和配置。0.1.0 alpha 是沙盒版，沿用自制模组的原版材料配方。任务、科技树和母星环绕由后续版本加入。 [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2) · [生涯模式 #3](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/3)
 
@@ -27,7 +27,9 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | [HMCL](https://hmcl.huangyuhui.net/) | 打开「下载」→「整合包」→「安装整合包」→「从本地文件导入」，选择 `.mrpack` 后启动新实例。 |
 | [PCL2](https://github.com/Meloong-Git/PCL) | 将 `.mrpack` 拖入主窗口，确认安装整合包，选择新建的版本并启动。 |
 
-Prism 会提示整合包含有来自 GitHub Release 的自制模组。核对提示中的 `blockspaceprogram-0.3.0.jar` 与本版清单后继续。 [BlockSpaceProgram 0.3.0 发布](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.3.0)
+Prism 会提示整合包含有来自 GitHub Release 的自制模组。核对提示中的 `blockspaceprogram-0.4.0.jar` 与本版清单后继续。 [BlockSpaceProgram 0.4.0 发布](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)
+
+自制模组 0.4.0 已移除烘焙台、烘焙零件、堆叠接口方块、附着面方块、方块整流罩和级间遮罩。升级前备份存档；用到这些内容的旧飞船和蓝图可能需要重建。新飞船使用船体方块和模板零件。 [0.4.0 更新说明](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)
 
 Iris 是客户端可选项。导入时可跳过 Iris。启动器默认安装了 Iris 时，也可以在实例的模组列表里将它停用。Sodium 用于基础渲染优化。光影包需自行安装，兼容细节见「Iris 光影」。
 
@@ -53,7 +55,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 | 模组 | 版本 | 用途 | 许可证 | 中文 | 运行端 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BlockSpaceProgram](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.3.0) | 0.3.0 | 提供零件烘焙、飞船装配、飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | GitHub Release |
+| [BlockSpaceProgram](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0) | 0.4.0 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | GitHub Release |
 | [CC: Tweaked](https://modrinth.com/mod/cc-tweaked/version/1ewzHZYg) | 1.120.2 | 地面电脑通过飞控终端查询遥测并驾驶飞船 | ComputerCraft Public License | 自带 | 双端 | Modrinth |
 | [Create](https://modrinth.com/mod/create/version/UjX6dr61) | 6.0.10 | 工业与星球基地的移动机构 | 代码 MIT，美术资源 All Rights Reserved | 自带 | 双端 | Modrinth |
 | [Sable](https://modrinth.com/mod/sable/version/fg9dTRz9) | 2.0.6 | 近地飞行的刚体物理，与 Create 机构发生碰撞 | PolyForm Shield 1.0.0 | 缺 | 双端 | Modrinth |
@@ -97,7 +99,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 ## 遥远地平线
 
-遥远地平线随客户端安装。升空时，远景会逐渐融入自制模组绘制的星球球面。可在客户端调节远景距离。使用 Iris 光影时，选用支持遥远地平线的光影包。卫星低处的远景可能出现蓝点，来自远景生成时填入的水。 [渲染联动与已知限制](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.3.0/docs/sky.md#distant-horizons)
+遥远地平线随客户端安装。升空时，远景会逐渐融入自制模组绘制的星球球面。可在客户端调节远景距离。使用 Iris 光影时，选用支持遥远地平线的光影包。卫星低处的远景可能出现蓝点，来自远景生成时填入的水。 [渲染联动与已知限制](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/sky.md#distant-horizons)
 
 ## 参与开发
 
@@ -110,7 +112,7 @@ issue、分支、提交和 PR 的要求见项目约定。导出、验收和打�
 ```powershell
 python -m pip install tomlkit==0.13.3
 python scripts/sync_prism.py "C:\PrismLauncher\instances\BlockSpaceProgram" --defaults "C:\全新实例\minecraft\config"
-python scripts/sync_prism.py --bsp-version 0.3.0
+python scripts/sync_prism.py --bsp-version 0.4.0
 ```
 
 实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖和客户端限制核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。自制模组只通过 `--bsp-version` 更新。该命令下载 GitHub Release 的正式 JAR、核对并写入哈希。两种操作都会运行 `packwiz refresh`。
@@ -123,6 +125,6 @@ python scripts/sync_prism.py --bsp-version 0.3.0
 
 整合包内的模组各自沿用原许可证，见「模组构成」表。仓库和发布包都不收录第三方 JAR，清单只记录官方下载地址和哈希。
 
-BlockSpaceProgram 0.3.0 的 Required Notice 为 `Copyright 2026 jxt159753 (https://github.com/jxt159753/BlockSpaceProgram)`。 [BlockSpaceProgram 0.3.0 许可证](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.3.0/LICENSE)
+BlockSpaceProgram 0.4.0 的 Required Notice 为 `Copyright 2026 jxt159753 (https://github.com/jxt159753/BlockSpaceProgram)`。 [BlockSpaceProgram 0.4.0 许可证](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/LICENSE)
 
 CC: Tweaked 使用 ComputerCraft Public License 1.0。 [CC:Tweaked 许可证](https://github.com/cc-tweaked/CC-Tweaked/blob/c7ccc20c756bdd437b09908840485a0e15dc7d7b/LICENSES/LicenseRef-CCPL.txt)
