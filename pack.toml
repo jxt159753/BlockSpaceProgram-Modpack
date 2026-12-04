@@ -1,13 +1,13 @@
 name = "BlockSpaceProgram"
 author = "jxt159753"
-version = "0.1.0"
+version = "0.2.0"
 description = "受《坎巴拉太空计划》启发的 Minecraft 1.21.1 NeoForge 整合包"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "e28221795fbb659907c2b2284d29a9f8af2fdf7274a75691f4db23fcf1f88fcc"
+hash = "2608381d47f29553dc3d0a8620869a11d327418bc4ec4dd2b5c6d72cd9f3a555"
 
 [versions]
 minecraft = "1.21.1"

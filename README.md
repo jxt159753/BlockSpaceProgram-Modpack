@@ -2,7 +2,7 @@
 
 BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整合包，基于 Minecraft 1.21.1 和 NeoForge。玩家用船体方块和模板零件组装飞船，也可在装配台直接编辑船体、覆盖和拼接蓝图，并在天体附近的飞行模拟与轨道传播之间切换。工业、物理、任务和地形优先采用现有模组，现有模组覆盖不到的部分由自制模组补齐。 [项目路线图](https://github.com/jxt159753/BlockSpaceProgram/issues/24) · [自制模组仓库](https://github.com/jxt159753/BlockSpaceProgram)
 
-本仓库用 packwiz 维护整合包清单和配置。0.1.0 alpha 是沙盒版，沿用自制模组的原版材料配方。0.2.0 加入母星环绕。任务和科技树由后续版本加入。 [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2) · [生涯模式 #3](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/3)
+本仓库用 packwiz 维护整合包清单和配置。0.2.0 alpha 是面向小范围测试者的沙盒内测版，沿用自制模组的原版材料配方，并加入母星环绕。任务和科技树由后续版本加入。 [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2) · [生涯模式 #3](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/3)
 
 ## 仓库内容
 
@@ -19,7 +19,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 
 ## 安装
 
-从 GitHub Releases 下载对应版本的 `.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。客户端请选择带桌面组件的 64 位 Java 21，例如 Temurin 21。遥远地平线读取云纹理时会使用 Java AWT。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases) · [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21)
+从 GitHub Releases 下载 0.2.0 alpha 内测版的 `BlockSpaceProgram-0.2.0.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。客户端请选择带桌面组件的 64 位 Java 21，例如 Temurin 21。遥远地平线读取云纹理时会使用 Java AWT。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases) · [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21)
 
 | 启动器 | 导入方法 |
 | --- | --- |
@@ -82,9 +82,54 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 | [Distant Horizons（遥远地平线）](https://modrinth.com/mod/distanthorizons/version/9w34y8ai) | 3.3.3 | 渲染远景地形，让升空时的远景逐渐过渡到星球球面 | LGPL-3.0-only | 缺 | 客户端 | Modrinth |
 | [Iris](https://modrinth.com/mod/iris/version/KduFYu4t) | 1.8.14-beta.1 | 可选光影支持，供光影环境的飞行反馈使用 | LGPL-3.0-only | 自带 | 客户端 | Modrinth |
 
+### 输入法与优化
+
+| 模组 | 版本 | 用途 | 许可证 | 中文 | 运行端 | 来源 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [IMBlocker](https://modrinth.com/mod/imblocker-original/version/8WsuiiAC) | 5.6.3 | 不打字时关闭输入法，输入命令时自动切到英文 | GPL3 or higher | 自带 | 客户端 | Modrinth |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config/version/izKINKFg) | 15.0.140+neoforge | IMBlocker 的配置界面和配置文件 | GNU LGPLv3 | 自带 | 客户端 | Modrinth |
+| [Lithium（锂）](https://modrinth.com/mod/lithium/version/DDUrRVCA) | 0.15.4+mc1.21.1 | 优化游戏逻辑，主要在服务端 | LGPL-3.0-only | 缺 | 双端 | Modrinth |
+| [FerriteCore](https://modrinth.com/mod/ferrite-core/version/x7kQWVju) | 7.0.3 | 降低内存占用 | MIT | 缺 | 双端 | Modrinth |
+| [ModernFix](https://modrinth.com/mod/modernfix/version/bxqTIGhS) | 5.28.0+mc1.21.1 | 缩短启动时间，降低内存占用 | GNU LGPL 3.0 | 自带 | 双端 | Modrinth |
+| [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast/version/EJzmEPZV) | 1.6.15+1.21.1 | 优化界面、文字和实体的绘制 | LGPL-3.0-or-later | 缺 | 客户端 | Modrinth |
+| [EntityCulling](https://modrinth.com/mod/entityculling/version/8uamSG2K) | 1.12.2 | 不渲染被遮挡的实体和方块实体 | tr7zw Protective License | 自带 | 客户端 | Modrinth |
+| [Noisium](https://modrinth.com/mod/noisium/version/nJBE6tif) | 2.3.0+mc1.21-1.21.1 | 加快世界生成，包括单人存档 | LGPL-3.0 | 缺 | 双端 | Modrinth |
+
 ## 配置
 
-整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
+整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影、输入法和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
+
+## 输入法
+
+IMBlocker 在没有文本框获得焦点时关闭输入法，让行走和飞行按键直接生效。聊天栏和文本框获得焦点后再打开输入法，聊天栏输入 `/` 开头的命令时自动切到英文。Cloth Config 提供它的配置界面和配置文件。
+
+下表来自 IMBlocker 的平台支持说明。各平台的中文输入行为在本整合包中尚未验证，Windows 10/11 的微软拼音验收待维护者本地复测。 [IMBlocker 功能与平台支持](https://modrinth.com/mod/imblocker-original)
+
+| 功能 | Windows | macOS | Linux X11 | Linux Wayland |
+| --- | --- | --- | --- | --- |
+| 自动开关输入法、命令切英文 | 上游支持 | 上游支持 | 上游支持 | 上游支持 |
+| 候选框跟随文本光标 | 上游支持 | 上游支持 | 上游支持 | 上游要求 Minecraft 26.1+ 或额外的 HDR 模组；本包为 1.21.1，未包含该模组 |
+| 在游戏内绘制候选框 | 上游支持 | 上游不支持 | 上游不支持 | 上游不支持 |
+
+从主菜单的「模组」选中 IMBlocker，再打开「配置」：
+
+- 使用中州韵（小狼毫、鼠须管或 fcitx5-rime）时，在「基础设置」中把「英文状态实现方式」（`englishStateImpl`）改为 `RIME`。
+- 输入法不能自动切到英文时，将同一项改为 `DISABLE_IM`，需要打字时用「解锁输入法」热键开启，默认为右 Shift。
+- Windows 独占全屏看不到系统候选框时，在「Windows 兼容设置」中开启「启用游戏内输入法」（`enableIngameIME`）。通常保留默认值。
+
+这些设置保存在实例的 `config/imblocker.json`，不随整合包分发。轨道地图的机动节点输入 `12.5` 若变成全角标点，可尝试把「首选中英文状态」（`primaryEnglishState`）设为 `ENG`。这也会让 JEI、铁砧等文本框从英文开始，聊天栏不受此项影响；本包保留默认值，相关行为待复测。
+
+## 优化模组
+
+本包已包含 Sodium、Distant Horizons、Lithium、FerriteCore、ModernFix、ImmediatelyFast、EntityCulling 和 Noisium，另含可选的 Iris 光影支持。Noisium 同时装在客户端和专用服，用于单人存档和服务端的世界生成。IMBlocker、Cloth Config、ImmediatelyFast 和 EntityCulling 只随客户端安装。
+
+不要自行加装 Moonrise、C2ME 或 ScalableLux。Moonrise 替换了自制模组在单人存档中注入的区块卸载方法；C2ME 重写区块系统；Sable 2.0.6 声明与所有版本的 ScalableLux 不兼容。 [BlockSpaceProgram 0.4.0 兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/modrinth.md#已知限制)
+
+同时装锂和 ModernFix 时，日志预期会出现 `Method overwrite conflict`：两者都改写了 `Biome.getTemperature` 和 `SortedArraySet.removeIf`，最终由锂生效，ModernFix 的实现被跳过。这两项记录不影响游戏。其他方法的冲突请附上日志反馈。 [实测兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/modrinth.md#安装)
+
+## 内测反馈
+
+使用「内测反馈」表单报告问题，填写整合包版本、启动器、操作系统、显卡与驱动、游戏模式和复现步骤。上传 `logs/latest.log`；崩溃时另附 `crash-reports/` 中对应的报告。输入法、光影包名称和截图可以帮助定位问题。表单会自动添加 `内测反馈` 标签。 [填写内测反馈](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/new?template=playtest.yml)
 
 客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。装有自制模组的新手手册时，生存物品栏的配方书按钮会打开手册。合成配方可通过 JEI 查询。
 
