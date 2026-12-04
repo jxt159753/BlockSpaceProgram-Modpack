@@ -15,7 +15,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | `scripts/sync_prism.py` | 从 Prism 实例同步模组和配置，或更新自制模组版本 |
 | `AGENTS.md`、`CLAUDE.md` | 参与开发的要求 |
 
-`.mrpack` 记录 Modrinth 和 GitHub Release 的官方下载地址及哈希。启动器导入时下载并校验各模组。 [packwiz 文档](https://packwiz.infra.link/)
+`.mrpack` 记录 Modrinth 和 CurseForge 的官方下载地址及哈希。启动器导入时下载并校验各模组。 [packwiz 文档](https://packwiz.infra.link/)
 
 ## 安装
 
@@ -28,7 +28,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | [HMCL](https://hmcl.huangyuhui.net/) | 打开「下载」→「整合包」→「安装整合包」→「从本地文件导入」，选择 `.mrpack` 后启动新实例。 |
 | [PCL2](https://github.com/Meloong-Git/PCL) | 将 `.mrpack` 拖入主窗口，确认安装整合包，选择新建的版本并启动。 |
 
-Prism 会提示整合包含有来自 GitHub Release 的自制模组。核对提示中的 `blockspaceprogram-0.4.0.jar` 与本版清单后继续。 [BlockSpaceProgram 0.4.0 发布](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)
+自制模组从 CurseForge 下载 `blockspaceprogram-0.4.0.jar`，项目 ID 为 `1848383`，文件 ID 为 `10027971`。启动器会按清单校验文件。 [BlockSpaceProgram 0.4.0 文件](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10027971)
 
 自制模组 0.4.0 已移除烘焙台、烘焙零件、堆叠接口方块、附着面方块、方块整流罩和级间遮罩。升级前备份存档；用到这些内容的旧飞船和蓝图可能需要重建。新飞船使用船体方块和模板零件。 [0.4.0 更新说明](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)
 
@@ -62,7 +62,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 | 模组 | 版本 | 用途 | 许可证 | 中文 | 运行端 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BlockSpaceProgram](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0) | 0.4.0 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | GitHub Release |
+| [BlockSpaceProgram](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10027971) | 0.4.0 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | CurseForge |
 | [CC: Tweaked](https://modrinth.com/mod/cc-tweaked/version/1ewzHZYg) | 1.120.2 | 地面电脑通过飞控终端查询遥测并驾驶飞船 | ComputerCraft Public License | 自带 | 双端 | Modrinth |
 | [Create](https://modrinth.com/mod/create/version/UjX6dr61) | 6.0.10 | 工业与星球基地的移动机构 | 代码 MIT，美术资源 All Rights Reserved | 自带 | 双端 | Modrinth |
 | [Exotic Worlds](https://modrinth.com/mod/exotic-worlds/version/BH9XbxvJ) | 1.5.5+mc1.21.1 | 为母星和卫星提供东西环绕地形及跨缝同步 | PolyForm Shield 1.0.0 | 自带 | 双端 | Modrinth |
@@ -99,11 +99,13 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影、输入法和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
 
+客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。装有自制模组的新手手册时，生存物品栏的配方书按钮会打开手册。合成配方可通过 JEI 查询。
+
 ## 输入法
 
 IMBlocker 在没有文本框获得焦点时关闭输入法，让行走和飞行按键直接生效。聊天栏和文本框获得焦点后再打开输入法，聊天栏输入 `/` 开头的命令时自动切到英文。Cloth Config 提供它的配置界面和配置文件。
 
-下表来自 IMBlocker 的平台支持说明。各平台的中文输入行为在本整合包中尚未验证，Windows 10/11 的微软拼音验收待维护者本地复测。 [IMBlocker 功能与平台支持](https://modrinth.com/mod/imblocker-original)
+下表来自 IMBlocker 的平台支持说明。本整合包尚未验证各平台的中文输入行为。 [IMBlocker 功能与平台支持](https://modrinth.com/mod/imblocker-original)
 
 | 功能 | Windows | macOS | Linux X11 | Linux Wayland |
 | --- | --- | --- | --- | --- |
@@ -130,8 +132,6 @@ IMBlocker 在没有文本框获得焦点时关闭输入法，让行走和飞行�
 ## 内测反馈
 
 使用「内测反馈」表单报告问题，填写整合包版本、启动器、操作系统、显卡与驱动、游戏模式和复现步骤。上传 `logs/latest.log`；崩溃时另附 `crash-reports/` 中对应的报告。输入法、光影包名称和截图可以帮助定位问题。表单会自动添加 `内测反馈` 标签。 [填写内测反馈](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/new?template=playtest.yml)
-
-客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。装有自制模组的新手手册时，生存物品栏的配方书按钮会打开手册。合成配方可通过 JEI 查询。
 
 ## Iris 光影
 
@@ -168,10 +168,12 @@ issue、分支、提交和 PR 的要求见项目约定。导出、验收和打�
 ```powershell
 python -m pip install tomlkit==0.13.3
 python scripts/sync_prism.py "C:\PrismLauncher\instances\BlockSpaceProgram" --defaults "C:\全新实例\minecraft\config"
-python scripts/sync_prism.py --bsp-version 0.4.0
+python scripts/sync_prism.py --bsp-file-id 10027971
 ```
 
-实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖和客户端限制核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。自制模组只通过 `--bsp-version` 更新。该命令下载 GitHub Release 的正式 JAR、核对并写入哈希。两种操作都会运行 `packwiz refresh`。
+实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖和客户端限制核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。
+
+自制模组通过 `--bsp-file-id` 指定 CurseForge 的发布文件。命令固定使用项目 `1848383`，从官方接口下载，核对 JAR 的模组标识和版本，再写入官方 CDN 地址、SHA-512 及 CurseForge 更新标识。这样导出的包按地址下载自制模组，JAR 不进入覆盖文件。已使用 CurseForge 来源时，旧的 `--bsp-version` 命令会提示改用文件 ID，避免把来源改回 GitHub。两种更新方式和实例同步都会运行 `packwiz refresh`。
 
 `--defaults` 指向用相同版本生成的默认 `config/`，用于跳过未改动的配置。省略时，脚本同步允许入库的配置，由维护者核对差异。提交前检查 `git diff`，只保留有试玩理由的非默认配置，并在本文的「配置」一节记录。 [不进仓库的内容](AGENTS.md#不进仓库的内容)
 

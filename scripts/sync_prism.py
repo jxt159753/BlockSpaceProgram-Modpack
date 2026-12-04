@@ -13,6 +13,7 @@ import sys
 import tempfile
 import tomllib
 from urllib.request import Request, urlopen
+from urllib.parse import unquote, urlsplit
 import zipfile
 
 import tomlkit
@@ -21,6 +22,8 @@ from tomlkit.exceptions import ParseError
 
 BSP_FILE = "blockspaceprogram.pw.toml"
 BSP_REPO = "jxt159753/BlockSpaceProgram"
+BSP_CURSEFORGE_PROJECT = 1848383
+CURSEFORGE_DOWNLOAD_HOSTS = {"edge.forgecdn.net", "mediafilez.forgecdn.net"}
 SKIP_DIRS = {
     "saves", "screenshots", "logs", "crash-reports", ".mixin.out", ".sable",
     "blockspaceprogram", "downloads", "fancymenu_data", "local",
@@ -163,17 +166,21 @@ def sync_config(game, repo, defaults, changes):
             changes[target] = content
 
 
-def github_open(url):
+def download_open(url):
     return urlopen(Request(url, headers={"User-Agent": "BlockSpaceProgram-Modpack sync_prism"}), timeout=60)
 
 
 def upgrade_bsp(repo, version, changes):
+    path = repo / "mods" / BSP_FILE
+    manifest = tomlkit.parse(path.read_text(encoding="utf-8"))
+    if "curseforge" in manifest.get("update", {}):
+        raise ValueError("自制模组已改用 CurseForge，请使用 --bsp-file-id 指定发布文件，避免改回 GitHub。")
     version = version.removeprefix("v")
     if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) is None:
         raise ValueError("自制模组版本应为 0.3.0 或 v0.3.0 这样的发布版本号。")
     tag = f"v{version}"
     filename = f"blockspaceprogram-{version}.jar"
-    with github_open(f"https://api.github.com/repos/{BSP_REPO}/releases/tags/{tag}") as response:
+    with download_open(f"https://api.github.com/repos/{BSP_REPO}/releases/tags/{tag}") as response:
         release = json.load(response)
     url = f"https://github.com/{BSP_REPO}/releases/download/{tag}/{filename}"
     asset = next((item for item in release["assets"] if item["browser_download_url"] == url), None)
@@ -182,7 +189,7 @@ def upgrade_bsp(repo, version, changes):
 
     sha256 = hashlib.sha256()
     sha512 = hashlib.sha512()
-    with github_open(url) as response, tempfile.TemporaryFile() as jar:
+    with download_open(url) as response, tempfile.TemporaryFile() as jar:
         while chunk := response.read(1024 * 1024):
             sha256.update(chunk)
             sha512.update(chunk)
@@ -194,12 +201,39 @@ def upgrade_bsp(repo, version, changes):
     if asset.get("digest") and asset["digest"] != f"sha256:{sha256.hexdigest()}":
         raise ValueError(f"{filename} 的 SHA-256 与 GitHub Release 不一致。")
 
-    path = repo / "mods" / BSP_FILE
-    manifest = tomlkit.parse(path.read_text(encoding="utf-8"))
     manifest["filename"] = filename
     manifest["download"]["url"] = url
     manifest["download"]["hash-format"] = "sha512"
     manifest["download"]["hash"] = sha512.hexdigest()
+    changes[path] = tomlkit.dumps(manifest).encode("utf-8")
+
+
+def upgrade_bsp_curseforge(repo, file_id, changes):
+    url = f"https://www.curseforge.com/api/v1/mods/{BSP_CURSEFORGE_PROJECT}/files/{file_id}/download"
+    sha512 = hashlib.sha512()
+    with download_open(url) as response, tempfile.TemporaryFile() as jar:
+        download_url = response.geturl()
+        source = urlsplit(download_url)
+        filename = unquote(source.path.rsplit("/", 1)[-1])
+        expected_path = f"/files/{file_id // 1000}/{file_id % 1000}/{filename}"
+        if (source.scheme != "https" or source.netloc not in CURSEFORGE_DOWNLOAD_HOSTS
+                or unquote(source.path) != expected_path or source.query or source.fragment
+                or re.fullmatch(r"blockspaceprogram-[0-9]+\.[0-9]+\.[0-9]+\.jar", filename) is None):
+            raise ValueError("CurseForge 未返回自制模组的官方下载文件。")
+        while chunk := response.read(1024 * 1024):
+            sha512.update(chunk)
+            jar.write(chunk)
+        with zipfile.ZipFile(jar) as archive:
+            metadata = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+            mod = next((mod for mod in metadata["mods"] if mod["modId"] == "blockspaceprogram"), None)
+            if mod is None or filename != f"blockspaceprogram-{mod['version']}.jar":
+                raise ValueError("CurseForge 文件中的自制模组标识或版本与文件名不一致。")
+
+    path = repo / "mods" / BSP_FILE
+    manifest = tomlkit.parse(path.read_text(encoding="utf-8"))
+    manifest["filename"] = filename
+    manifest["download"] = {"url": download_url, "hash-format": "sha512", "hash": sha512.hexdigest()}
+    manifest["update"] = {"curseforge": {"project-id": BSP_CURSEFORGE_PROJECT, "file-id": file_id}}
     changes[path] = tomlkit.dumps(manifest).encode("utf-8")
 
 
@@ -234,10 +268,13 @@ def main():
     parser.add_argument("instance", nargs="?", type=Path, help="Prism 实例目录或其中的游戏目录")
     parser.add_argument("--defaults", type=Path, help="同版本全新实例生成的 config 目录")
     parser.add_argument("--bsp-version", help="更新到指定的自制模组 GitHub Release 版本")
+    parser.add_argument("--bsp-file-id", type=int, help="更新到指定的自制模组 CurseForge 文件 ID")
     parser.add_argument("--packwiz", default="packwiz", help="packwiz 可执行文件的路径")
     args = parser.parse_args()
-    if bool(args.instance) == bool(args.bsp_version):
-        parser.error("请指定 Prism 实例目录或 --bsp-version，两种操作单独运行。")
+    if sum((bool(args.instance), bool(args.bsp_version), args.bsp_file_id is not None)) != 1:
+        parser.error("请指定 Prism 实例目录、--bsp-version 或 --bsp-file-id，三种操作单独运行。")
+    if args.bsp_file_id is not None and args.bsp_file_id <= 0:
+        parser.error("--bsp-file-id 必须为正整数。")
     if args.defaults and (not args.instance or not args.defaults.is_dir()):
         parser.error("--defaults 需要与实例目录一起使用，并指向存在的 config 目录。")
     packwiz = shutil.which(args.packwiz)
@@ -247,7 +284,9 @@ def main():
     repo = Path(__file__).resolve().parents[1]
     changes = {}
     try:
-        if args.bsp_version:
+        if args.bsp_file_id is not None:
+            upgrade_bsp_curseforge(repo, args.bsp_file_id, changes)
+        elif args.bsp_version:
             upgrade_bsp(repo, args.bsp_version, changes)
         else:
             game = game_directory(args.instance.resolve())
