@@ -3,6 +3,10 @@ filename = "blockspaceprogram-0.4.0.jar"
 side = "both"
 
 [download]
-url = "https://github.com/jxt159753/BlockSpaceProgram/releases/download/v0.4.0/blockspaceprogram-0.4.0.jar"
+url = "https://mediafilez.forgecdn.net/files/10027/971/blockspaceprogram-0.4.0.jar"
 hash-format = "sha512"
 hash = "2afdfefd96b69c5742bc3b85eea2cb91b35bafb80758347363fbbe627d3c38df85f8a5593d1660db95aa772f9037cad0e38474f53c431a16e2bf38e1cebf8fbd"
+
+[update.curseforge]
+project-id = 1848383
+file-id = 10027971

@@ -3,7 +3,11 @@
 ## 0.2.0
 
 - 自制模组升级到 [BlockSpaceProgram 0.4.0](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)。模板零件取代玩家烘焙，可在装配台直接编辑船体、覆盖和拼接蓝图。
+- 自制模组改从 [CurseForge 的 0.4.0 文件](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10027971)下载，文件内容与原 GitHub 发布一致。
 - 加入 Exotic Worlds 1.5.5。母星预设沿东西方向环绕，周长为 23,568 个区块。专用服默认使用该预设，单人游戏可在创建世界时选择。沙盒版已有存档无法转换成环绕世界，须新建存档。
+- 加入 IMBlocker 5.6.3 和 Cloth Config API 15.0.140+neoforge，不打字时关闭输入法，并提供输入法设置界面。
+- 加入 Lithium 0.15.4+mc1.21.1、FerriteCore 7.0.3、ModernFix 5.28.0+mc1.21.1、ImmediatelyFast 1.6.15+1.21.1、EntityCulling 1.12.2 和 Noisium 2.3.0+mc1.21-1.21.1。原有模组版本不变。
+- 新增内测反馈表单，收集环境、复现步骤和日志，自动添加 `内测反馈` 标签。0.2.0 以 GitHub alpha 预发行版提供给小范围测试者。
 
 ## 0.1.0
 

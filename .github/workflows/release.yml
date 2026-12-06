@@ -48,7 +48,7 @@ jobs:
           packwiz="$(go env GOPATH)/bin/packwiz"
           "$packwiz" refresh
           git diff --exit-code -- pack.toml index.toml
-          "$packwiz" modrinth export --restrictDomains -o "dist/$PACK_FILE"
+          "$packwiz" modrinth export --restrictDomains=false -o "dist/$PACK_FILE"
           python3 scripts/verify_mrpack.py "dist/$PACK_FILE"
           cd dist
           sha256sum "$PACK_FILE" > SHA256SUMS
