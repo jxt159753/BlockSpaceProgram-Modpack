@@ -2,7 +2,7 @@
 
 BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整合包，基于 Minecraft 1.21.1 和 NeoForge。玩家用船体方块和模板零件组装飞船，也可在装配台直接编辑船体、覆盖和拼接蓝图，并在天体附近的飞行模拟与轨道传播之间切换。工业、物理、任务和地形优先采用现有模组，现有模组覆盖不到的部分由自制模组补齐。 [项目路线图](https://github.com/jxt159753/BlockSpaceProgram/issues/24) · [自制模组仓库](https://github.com/jxt159753/BlockSpaceProgram)
 
-本仓库用 packwiz 维护整合包清单和配置。0.1.0 alpha 是沙盒版，沿用自制模组的原版材料配方。任务、科技树和母星环绕由后续版本加入。 [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2) · [生涯模式 #3](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/3)
+本仓库用 packwiz 维护整合包清单和配置。0.1.0 alpha 是沙盒版，沿用自制模组的原版材料配方。0.2.0 加入母星环绕。任务和科技树由后续版本加入。 [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2) · [生涯模式 #3](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/3)
 
 ## 仓库内容
 
@@ -11,6 +11,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | `pack.toml` | 整合包版本，以及 Minecraft 和 NeoForge 的版本 |
 | `index.toml` | 整合包内每个文件的路径和 SHA-256，由 `packwiz refresh` 生成 |
 | `mods/*.pw.toml` | 每个模组一个元数据文件，记录下载地址、哈希和运行端 |
+| `server.properties` | 专用服新建存档时使用的世界预设 |
 | `scripts/sync_prism.py` | 从 Prism 实例同步模组和配置，或更新自制模组版本 |
 | `AGENTS.md`、`CLAUDE.md` | 参与开发的要求 |
 
@@ -18,7 +19,7 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 
 ## 安装
 
-从 GitHub Releases 下载 0.1.0 alpha 的 `BlockSpaceProgram-0.1.0.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。客户端请选择带桌面组件的 64 位 Java 21，例如 Temurin 21。遥远地平线读取云纹理时会使用 Java AWT。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases) · [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21)
+从 GitHub Releases 下载对应版本的 `.mrpack`。在启动器里导入原文件并创建全新实例。游戏平台为 Minecraft Java 版 1.21.1、NeoForge 21.1.267。客户端请选择带桌面组件的 64 位 Java 21，例如 Temurin 21。遥远地平线读取云纹理时会使用 Java AWT。 [GitHub Releases](https://github.com/jxt159753/BlockSpaceProgram-Modpack/releases) · [Eclipse Temurin 21](https://adoptium.net/temurin/releases/?version=21)
 
 | 启动器 | 导入方法 |
 | --- | --- |
@@ -33,19 +34,25 @@ Prism 会提示整合包含有来自 GitHub Release 的自制模组。核对提�
 
 Iris 是客户端可选项。导入时可跳过 Iris。启动器默认安装了 Iris 时，也可以在实例的模组列表里将它停用。Sodium 用于基础渲染优化。光影包需自行安装，兼容细节见「Iris 光影」。
 
-Alpha 存档请单独备份。加入母星环绕后，需要新建存档才能使用环绕地形。造第一艘船可参考自制模组的玩家 Wiki。 [玩家 Wiki](https://github.com/jxt159753/BlockSpaceProgram/wiki) · [母星环绕 #2](https://github.com/jxt159753/BlockSpaceProgram-Modpack/issues/2)
+### 单人存档
+
+在「单人游戏」→「创建新的世界」中打开「世界」选项卡，点击「世界类型」切换至「BlockSpaceProgram 母星」（英语为 `BlockSpaceProgram Planet`），然后创建世界。母星沿东西方向环绕，周长 23,568 个区块，接缝位于 `x = ±188544`。卫星使用自制模组自带的地形，零海拔为 Y 63，无降水和液体，沿 X 轴环绕 4,712 个区块。 [环绕坐标与飞行](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/exotic-worlds.md#飞行与轨道地图)
+
+从 0.1.0 沙盒版升级时请先备份。已有存档无法转换成环绕世界，须新建存档。造第一艘船可参考自制模组的玩家 Wiki。 [玩家 Wiki](https://github.com/jxt159753/BlockSpaceProgram/wiki)
 
 ### 专用服务端
 
-准备 Java 21 和 mrpack-install 0.23.1。将上面同一个 `.mrpack` 放在工作目录中，执行以下命令。Windows 使用下载的 `mrpack-install.exe`。安装器会下载 NeoForge 和清单标为双端或服务端的模组。 [mrpack-install 0.23.1](https://github.com/nothub/mrpack-install/releases/tag/v0.23.1)
+准备 Java 21 和 mrpack-install 0.23.1。将上面同一个 `.mrpack` 放在工作目录中，执行以下命令。包名以 0.2.0 为例。Windows 使用下载的 `mrpack-install.exe`。安装器会下载 NeoForge 和清单标为双端或服务端的模组。 [mrpack-install 0.23.1](https://github.com/nothub/mrpack-install/releases/tag/v0.23.1)
 
 ```sh
-mrpack-install ./BlockSpaceProgram-0.1.0.mrpack --server-dir server --server-file server.jar
+mrpack-install ./BlockSpaceProgram-0.2.0.mrpack --server-dir server --server-file server.jar
 cd server
 java "@user_jvm_args.txt" -jar server.jar nogui
 ```
 
 首次启动会生成 `eula.txt`。阅读并同意 Minecraft EULA 后，在该文件中设置 `eula=true`，再运行同一条 Java 命令。日志出现 `Done` 后，在客户端的「多人游戏」输入服务器地址。默认端口为 `25565`。 [Minecraft EULA](https://www.minecraft.net/eula)
+
+0.2.0 随包提供 `server.properties`，其中 `level-type=blockspaceprogram\:planet` 会让专用服使用母星预设生成新存档。更新已有服务器时，为 mrpack-install 加上 `--exclude server.properties` 以保留原配置。要开启母星环绕，将上述设置合并到自己的配置中，并用新的 `level-name` 建档。
 
 ## 模组构成
 
@@ -58,6 +65,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 | [BlockSpaceProgram](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0) | 0.4.0 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | GitHub Release |
 | [CC: Tweaked](https://modrinth.com/mod/cc-tweaked/version/1ewzHZYg) | 1.120.2 | 地面电脑通过飞控终端查询遥测并驾驶飞船 | ComputerCraft Public License | 自带 | 双端 | Modrinth |
 | [Create](https://modrinth.com/mod/create/version/UjX6dr61) | 6.0.10 | 工业与星球基地的移动机构 | 代码 MIT，美术资源 All Rights Reserved | 自带 | 双端 | Modrinth |
+| [Exotic Worlds](https://modrinth.com/mod/exotic-worlds/version/BH9XbxvJ) | 1.5.5+mc1.21.1 | 为母星和卫星提供东西环绕地形及跨缝同步 | PolyForm Shield 1.0.0 | 自带 | 双端 | Modrinth |
 | [Sable](https://modrinth.com/mod/sable/version/fg9dTRz9) | 2.0.6 | 近地飞行的刚体物理，与 Create 机构发生碰撞 | PolyForm Shield 1.0.0 | 缺 | 双端 | Modrinth |
 
 ### 辅助
@@ -75,7 +83,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 ## 配置
 
-0.1.0 使用模组默认配置，首次启动时自动生成。画质、光影和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
+整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
 
 ## Iris 光影
 
