@@ -28,15 +28,17 @@ BlockSpaceProgram 是一个受《坎巴拉太空计划》启发的 Minecraft 整
 | [HMCL](https://hmcl.huangyuhui.net/) | 打开「下载」→「整合包」→「安装整合包」→「从本地文件导入」，选择 `.mrpack` 后启动新实例。 |
 | [PCL2](https://github.com/Meloong-Git/PCL) | 将 `.mrpack` 拖入主窗口，确认安装整合包，选择新建的版本并启动。 |
 
-自制模组从 CurseForge 下载 `blockspaceprogram-0.4.0.jar`，项目 ID 为 `1848383`，文件 ID 为 `10027971`。启动器会按清单校验文件。 [BlockSpaceProgram 0.4.0 文件](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10027971)
+自制模组从 CurseForge 下载 `blockspaceprogram-0.4.3.jar`，项目 ID 为 `1848383`，文件 ID 为 `10078568`。启动器会按清单校验文件。 [BlockSpaceProgram 0.4.3 文件](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10078568)
 
 自制模组 0.4.0 已移除烘焙台、烘焙零件、堆叠接口方块、附着面方块、方块整流罩和级间遮罩。升级前备份存档；用到这些内容的旧飞船和蓝图可能需要重建。新飞船使用船体方块和模板零件。 [0.4.0 更新说明](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.0)
+
+升级到 0.4.3 后，每位玩家首次进入存档时会收到一本新手手册，已有存档也会发放。可用一本书和一块铜锭补领。 [0.4.3 更新说明](https://github.com/jxt159753/BlockSpaceProgram/releases/tag/v0.4.3)
 
 Iris 是客户端可选项。导入时可跳过 Iris。启动器默认安装了 Iris 时，也可以在实例的模组列表里将它停用。Sodium 用于基础渲染优化。光影包需自行安装，兼容细节见「Iris 光影」。
 
 ### 单人存档
 
-在「单人游戏」→「创建新的世界」中打开「世界」选项卡，点击「世界类型」切换至「BlockSpaceProgram 母星」（英语为 `BlockSpaceProgram Planet`），然后创建世界。母星沿东西方向环绕，周长 23,568 个区块，接缝位于 `x = ±188544`。卫星使用自制模组自带的地形，零海拔为 Y 63，无降水和液体，沿 X 轴环绕 4,712 个区块。 [环绕坐标与飞行](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/exotic-worlds.md#飞行与轨道地图)
+在「单人游戏」→「创建新的世界」中打开「世界」选项卡，点击「世界类型」切换至「BlockSpaceProgram 母星」（英语为 `BlockSpaceProgram Planet`），然后创建世界。母星沿东西方向环绕，周长 23,568 个区块，接缝位于 `x = ±188544`。卫星使用自制模组自带的地形，零海拔为 Y 63，无降水和液体，沿 X 轴环绕 4,712 个区块。 [环绕坐标与飞行](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.3/docs/exotic-worlds.md#飞行与轨道地图)
 
 从 0.1.0 沙盒版升级时请先备份。已有存档无法转换成环绕世界，须新建存档。造第一艘船可参考自制模组的玩家 Wiki。 [玩家 Wiki](https://github.com/jxt159753/BlockSpaceProgram/wiki)
 
@@ -62,7 +64,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 | 模组 | 版本 | 用途 | 许可证 | 中文 | 运行端 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BlockSpaceProgram](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10027971) | 0.4.0 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | CurseForge |
+| [BlockSpaceProgram](https://www.curseforge.com/minecraft/mc-mods/blockspaceprogram/files/10078568) | 0.4.3 | 用船体方块和模板零件造船，在装配台编辑船体和拼接蓝图，提供飞行、轨道层和天空渲染 | PolyForm Perimeter 1.0.1 | 自带 | 双端 | CurseForge |
 | [CC: Tweaked](https://modrinth.com/mod/cc-tweaked/version/1ewzHZYg) | 1.120.2 | 地面电脑通过飞控终端查询遥测并驾驶飞船 | ComputerCraft Public License | 自带 | 双端 | Modrinth |
 | [Create](https://modrinth.com/mod/create/version/UjX6dr61) | 6.0.10 | 工业与星球基地的移动机构 | 代码 MIT，美术资源 All Rights Reserved | 自带 | 双端 | Modrinth |
 | [Exotic Worlds](https://modrinth.com/mod/exotic-worlds/version/BH9XbxvJ) | 1.5.5+mc1.21.1 | 为母星和卫星提供东西环绕地形及跨缝同步 | PolyForm Shield 1.0.0 | 自带 | 双端 | Modrinth |
@@ -99,7 +101,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 
 整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影、输入法和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
 
-客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。装有自制模组的新手手册时，生存物品栏的配方书按钮会打开手册。合成配方可通过 JEI 查询。
+客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。点击生存物品栏原配方书位置的按钮即可打开手册。合成配方可通过 JEI 查询。
 
 ## 输入法
 
@@ -125,9 +127,9 @@ IMBlocker 在没有文本框获得焦点时关闭输入法，让行走和飞行�
 
 本包已包含 Sodium、Distant Horizons、Lithium、FerriteCore、ModernFix、ImmediatelyFast、EntityCulling 和 Noisium，另含可选的 Iris 光影支持。Noisium 同时装在客户端和专用服，用于单人存档和服务端的世界生成。IMBlocker、Cloth Config、ImmediatelyFast 和 EntityCulling 只随客户端安装。
 
-不要自行加装 Moonrise、C2ME 或 ScalableLux。Moonrise 替换了自制模组在单人存档中注入的区块卸载方法；C2ME 重写区块系统；Sable 2.0.6 声明与所有版本的 ScalableLux 不兼容。 [BlockSpaceProgram 0.4.0 兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/modrinth.md#已知限制)
+不要自行加装 Moonrise、C2ME 或 ScalableLux。Moonrise 替换了自制模组在单人存档中注入的区块卸载方法；C2ME 重写区块系统；Sable 2.0.6 声明与所有版本的 ScalableLux 不兼容。 [BlockSpaceProgram 0.4.3 兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.3/docs/modrinth.md#已知限制)
 
-同时装锂和 ModernFix 时，日志预期会出现 `Method overwrite conflict`：两者都改写了 `Biome.getTemperature` 和 `SortedArraySet.removeIf`，最终由锂生效，ModernFix 的实现被跳过。这两项记录不影响游戏。其他方法的冲突请附上日志反馈。 [实测兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/modrinth.md#安装)
+同时装锂和 ModernFix 时，日志预期会出现 `Method overwrite conflict`：两者都改写了 `Biome.getTemperature` 和 `SortedArraySet.removeIf`，最终由锂生效，ModernFix 的实现被跳过。这两项记录不影响游戏。其他方法的冲突请附上日志反馈。 [实测兼容说明](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.3/docs/modrinth.md#安装)
 
 ## 内测反馈
 
@@ -155,7 +157,7 @@ IMBlocker 在没有文本框获得焦点时关闭输入法，让行走和飞行�
 
 ## 遥远地平线
 
-遥远地平线随客户端安装。升空时，远景会逐渐融入自制模组绘制的星球球面。可在客户端调节远景距离。使用 Iris 光影时，选用支持遥远地平线的光影包。卫星低处的远景可能出现蓝点，来自远景生成时填入的水。 [渲染联动与已知限制](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/docs/sky.md#distant-horizons)
+遥远地平线随客户端安装。升空时，远景会逐渐融入自制模组绘制的星球球面。可在客户端调节远景距离。使用 Iris 光影时，选用支持遥远地平线的光影包。卫星低处的远景可能出现蓝点，来自远景生成时填入的水。 [渲染联动与已知限制](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.3/docs/sky.md#distant-horizons)
 
 ## 参与开发
 
@@ -168,7 +170,7 @@ issue、分支、提交和 PR 的要求见项目约定。导出、验收和打�
 ```powershell
 python -m pip install tomlkit==0.13.3
 python scripts/sync_prism.py "C:\PrismLauncher\instances\BlockSpaceProgram" --defaults "C:\全新实例\minecraft\config"
-python scripts/sync_prism.py --bsp-file-id 10027971
+python scripts/sync_prism.py --bsp-file-id 10078568
 ```
 
 实例参数可以指向 Prism 实例根目录或含 `mods/.index/` 的游戏目录。同步时跳过禁用模组，保留已有模组的 `side` 和可选设置。新模组的运行端依据 JAR 里的依赖和客户端限制核对，无法判定时会提示复核。实例未启用的清单条目只列出，按需手动删除。
@@ -183,6 +185,6 @@ python scripts/sync_prism.py --bsp-file-id 10027971
 
 整合包内的模组各自沿用原许可证，见「模组构成」表。仓库和发布包都不收录第三方 JAR，清单只记录官方下载地址和哈希。
 
-BlockSpaceProgram 0.4.0 的 Required Notice 为 `Copyright 2026 jxt159753 (https://github.com/jxt159753/BlockSpaceProgram)`。 [BlockSpaceProgram 0.4.0 许可证](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.0/LICENSE)
+BlockSpaceProgram 0.4.3 的 Required Notice 为 `Copyright 2026 jxt159753 (https://github.com/jxt159753/BlockSpaceProgram)`。 [BlockSpaceProgram 0.4.3 许可证](https://github.com/jxt159753/BlockSpaceProgram/blob/v0.4.3/LICENSE)
 
 CC: Tweaked 使用 ComputerCraft Public License 1.0。 [CC:Tweaked 许可证](https://github.com/cc-tweaked/CC-Tweaked/blob/c7ccc20c756bdd437b09908840485a0e15dc7d7b/LICENSES/LicenseRef-CCPL.txt)
