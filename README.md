@@ -75,6 +75,7 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 | [Jade](https://modrinth.com/mod/jade/version/eYz2YBGT) | 15.10.6 | 识别准星所指的设施、零件和 Create 机构 | CC BY-NC-SA 4.0 | 自带 | 双端 | Modrinth |
 | [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) | 19.76.1.484 | 在游戏里查询设施、发动机和其他零件的合成配方 | MIT | 自带 | 双端 | Modrinth |
 | [MezzConfig](https://modrinth.com/mod/mezzconfig/version/V6oWFnxW) | 0.7.1 | JEI 的前置 | MIT | 自带 | 双端 | Modrinth |
+| [Patchouli](https://modrinth.com/mod/patchouli/version/BIogJv2D) | 1.21.1-93-NEOFORGE | 在游戏内显示自制模组的新手手册 | CC BY-NC-SA 3.0 | 自带 | 双端 | Modrinth |
 | [Controlling](https://modrinth.com/mod/controlling/version/oxEkNE0l) | 19.0.7 | 搜索飞控按键并定位与其他模组的按键冲突 | MIT | 自带 | 客户端 | Modrinth |
 | [Searchables](https://modrinth.com/mod/searchables/version/iEE85X0w) | 1.0.2 | Controlling 的前置 | MIT | 自带 | 客户端 | Modrinth |
 | [Sodium](https://modrinth.com/mod/sodium/version/uMOpc5uV) | 0.8.13 | 优化地形渲染，降低飞行时的渲染开销 | PolyForm Shield 1.0.0 | 缺 | 客户端 | Modrinth |
@@ -84,6 +85,8 @@ java "@user_jvm_args.txt" -jar server.jar nogui
 ## 配置
 
 整合包在 `server.properties` 中预设新存档的世界类型。模组默认配置在首次启动时自动生成。画质、光影和鼠标设置由玩家自行调整。NeoForge 21.1 的全局服务端配置位于 `config/`，例如 `config/blockspaceprogram-server.toml`。存档内的 `serverconfig/` 只覆盖该世界。
+
+客户端配置 `config/patchouli-client.toml` 将 `inventoryButtonBook` 设为 `blockspaceprogram:guide`。装有自制模组的新手手册时，生存物品栏的配方书按钮会打开手册。合成配方可通过 JEI 查询。
 
 ## Iris 光影
 
