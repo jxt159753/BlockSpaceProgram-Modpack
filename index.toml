@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "mods/blockspaceprogram.pw.toml"
-hash = "4fc85c9f76aa92da6107a1c74ccbe5c348fe8cac00aec0938188e502989fae2e"
+hash = "b629213cb2ca91a4d2aaf37ff2f50e6e56fa96f25deae3d94937d629098a31ef"
 metafile = true
 
 [[files]]
