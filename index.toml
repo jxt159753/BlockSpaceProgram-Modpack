@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/patchouli-client.toml"
+hash = "168829bda2bd27362649222edd075d59a183dad3dfe16a47e14809bb902ec8ff"
+
+[[files]]
 file = "mods/blockspaceprogram.pw.toml"
 hash = "b629213cb2ca91a4d2aaf37ff2f50e6e56fa96f25deae3d94937d629098a31ef"
 metafile = true
@@ -48,6 +52,11 @@ metafile = true
 [[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
 metafile = true
 
 [[files]]
