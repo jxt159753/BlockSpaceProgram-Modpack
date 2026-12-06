@@ -1,12 +1,12 @@
 name = "BlockSpaceProgram"
-filename = "blockspaceprogram-0.4.0.jar"
+filename = "blockspaceprogram-0.4.3.jar"
 side = "both"
 
 [download]
-url = "https://mediafilez.forgecdn.net/files/10027/971/blockspaceprogram-0.4.0.jar"
+url = "https://mediafilez.forgecdn.net/files/10078/568/blockspaceprogram-0.4.3.jar"
 hash-format = "sha512"
-hash = "2afdfefd96b69c5742bc3b85eea2cb91b35bafb80758347363fbbe627d3c38df85f8a5593d1660db95aa772f9037cad0e38474f53c431a16e2bf38e1cebf8fbd"
+hash = "a374b61b35b294a2b6c8c63aca3200f8275b84000ed4c80ccd57baec9a1dc06293ffb31d6dcb1812203db47f5d429a352feef32a37bfbb5df245782a0c1f6c46"
 
 [update.curseforge]
 project-id = 1848383
-file-id = 10027971
+file-id = 10078568
