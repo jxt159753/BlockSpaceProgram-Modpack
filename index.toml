@@ -26,6 +26,11 @@ hash = "6d37de7b436e094a7834d51b5d9d803653ab445e1041853f32a61599b054c7bf"
 metafile = true
 
 [[files]]
+file = "mods/exotic-worlds.pw.toml"
+hash = "0dc1e4a95e471f41a092e3fcd05ef9f0b6b28d5a8e5c69b83a58c65d29bc808c"
+metafile = true
+
+[[files]]
 file = "mods/iris.pw.toml"
 hash = "511d7df1f18f5e72778309cfc109c9a0cfc153ce37b700d16cc299a912b4b117"
 metafile = true
@@ -59,3 +64,7 @@ metafile = true
 file = "mods/sodium.pw.toml"
 hash = "2a001cdb3d5ac4970d422914083c27380eba8ebd40dfd435754fe6566ba78beb"
 metafile = true
+
+[[files]]
+file = "server.properties"
+hash = "11c25c3e3f1d76f49c3435f5d945a6008834593b22c66652d225474c23ab91c4"
