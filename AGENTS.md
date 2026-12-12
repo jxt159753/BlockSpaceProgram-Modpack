@@ -26,11 +26,11 @@
 
 - 清单使用 packwiz 格式。`pack.toml` 和 `index.toml` 放在仓库根目录，每个模组一个 `mods/<slug>.pw.toml`。
 - 仓库不提交模组 JAR。任何格式的发布包都不把第三方 JAR 放进 `overrides/`。模组只通过 `.pw.toml` 引用官方下载地址和哈希。
-- 发布平台尚未选定，可能是 GitHub Release、Modrinth 或其他平台，由维护者在发布前决定。清单保持与平台无关。packwiz 能从同一份清单导出 Modrinth 格式（`packwiz modrinth export`）和 CurseForge 格式（`packwiz curseforge export`）。
+- 0.2.0 内测版通过 GitHub Release 分发 `.mrpack` 和 `SHA256SUMS`。后续是否增加发布平台由维护者决定（#8）。清单保持与平台无关。 [发布流程](docs/release.md)
 - 新增模组时，优先选同时在 Modrinth 和 CurseForge 上的模组，引用 Modrinth 上的文件。上传到 Modrinth 的 `.mrpack` 只允许 `cdn.modrinth.com`、`github.com`、`raw.githubusercontent.com` 和 `gitlab.com` 的下载地址。CurseForge 整合包对非 CurseForge 文件的要求尚未验证。
 - 只在 CurseForge 上的模组会限制可选的平台。新增这类模组前，先在 issue 中确认。任务模组的选择见 #8。
 - `.pw.toml` 的 `side` 要按模组 JAR 中 `neoforge.mods.toml` 声明的依赖核对，不直接采用 Prism 或 Modrinth 页面的标注。Prism 曾把 FTB Quests、FTB Library 和 FTB Teams 标成 `server`，这样客户端不会安装它们。客户端专用的模组标为 `client`，不进服务端包。
-- 改动任何文件后，都要重算 `index.toml` 和 `pack.toml` 中的索引哈希（`packwiz refresh`）。
+- 新增、删除或改动随包分发的文件，或调整 `.packwizignore` 后，运行 `packwiz refresh`，将更新后的 `index.toml` 和 `pack.toml` 一起提交。
 - `.gitattributes` 关闭了换行符转换。packwiz 按文件字节计算哈希，不要改动这一项。
 - 不属于游戏目录的文件写进 `.packwizignore`，例如 `README.md`、`AGENTS.md`、`docs/`、`scripts/` 和 `.github/`。
 - 整合包版本从 0.1.0 开始，与自制模组的版本号互不绑定。
@@ -47,16 +47,16 @@
 ### 配置
 
 - NeoForge 21.1 的服务端配置放在 `config/<模组>-server.toml`，对所有世界生效。`saves/<世界>/serverconfig/` 只覆盖单个世界，整合包不使用。
-- 仓库只放与默认值不同的配置，并在 README 中说明每一项的原因（#1）。目前的 `config/` 是 Prism 实例的完整快照，由 #1 精简。
+- 仓库只放与默认值不同的配置，并在 README 中说明每一项的原因（#1）。例如 `config/patchouli-client.toml` 将生存物品栏的手册入口指向 `blockspaceprogram:guide`。 [配置](README.md#配置)
 - 玩家个人偏好的客户端配置，例如画质、按键和界面布局，没有明确理由时不放进仓库。整合包更新时，这些文件可能覆盖玩家自己的设置。
 
 ### 与自制模组的边界
 
 - issue 的依赖只能从整合包指向自制模组。整合包 issue 可以依赖自制模组的 issue，自制模组的 issue 不依赖整合包 issue。整合包需要新接口时，在自制模组仓库另开 issue。
 - 自制模组的数值和内容用同 ID 的数据包或配置覆盖，不修改自制模组的 JAR。例如卫星地形用数据包覆盖 `data/blockspaceprogram/dimension/moon.json`（#2）。
-- 脚本、任务和数据包直接引用自制模组的注册 ID。这些 ID 确定后不改名。
+- 脚本、任务和数据包按清单锁定的自制模组版本引用注册 ID。自制模组在 1.0.0 前允许改名或删除 ID，升级时检查变更记录，在同一 PR 中更新受影响的引用。从自制模组 1.0.0 起，注册 ID 不再改名。
 - 自制模组的验收不依赖整合包。整合包实例上的复测写在本仓库的 issue 里，例如 #6。
-- 自制模组不定期更新，整合包与它并行开发。清单只引用自制模组已公开发布的版本，目前是 GitHub Release 上的文件。
+- 清单只引用已公开发布的自制模组。用 `python3 scripts/sync_prism.py --bsp-file-id <文件 ID>` 更新 CurseForge 项目 `1848383` 的文件。核对 `mods/blockspaceprogram.pw.toml` 中的文件 ID、官方 CDN 地址和 SHA-512。不要用旧的 `--bsp-version` 切回 GitHub 下载源。 [同步 Prism 实例](README.md#同步-prism-实例)
 - 维护者的 Prism 实例可以装自制模组的本地测试构建。本地构建不进清单，同步时也不覆盖 `mods/blockspaceprogram.pw.toml`。
 - 升级自制模组的版本时单独开一个 PR。PR 中写明新版本里影响整合包的改动，例如新增或改名的配置项、数据包路径和 KubeJS 事件，并在整合包实例上复测受影响的功能。
 - 整合包需要自制模组尚未发布的功能时，在 issue 的依赖中写明自制模组的 issue，等包含它的版本发布后再升级清单。
@@ -89,12 +89,25 @@
 
 - 只做 issue 中列出的任务，不顺手改无关的配置。
 - issue 没写清的小细节，选最简单的方案，并在 PR 的「改动」中写明。
-- 遇到以下问题时，先在 issue 中留言，确认后再实现：增删模组或更换模组来源；升级 Minecraft、NeoForge 或核心模组（自制模组、Sable、Create）的版本；会影响其他 issue 的脚本接口。
+- 维护者已在 issue 的「决定」或「任务」中明确批准的变更，按结论实施。超出已批准范围时，增删模组、更换下载源、升级 Minecraft、NeoForge 或核心模组（自制模组、Sable、Create），以及改动会影响其他 issue 的脚本接口，都要先在 issue 中留言，确认后再实现。
 
 ### 验证
 
-- 改动清单后重算索引，再用 `packwiz modrinth export` 导出。选定的平台包括 CurseForge 时，也用 `packwiz curseforge export` 导出。导出的包中不能有第三方 JAR 进入 `overrides/`。
-- 客户端：在全新的 Prism 实例中导入导出的 `.mrpack`，客户端能启动并进入世界，日志中没有缺失依赖或版本冲突的报错。
+- 只改 `.packwizignore` 排除的文档时，检查链接，核对说明与清单、脚本是否一致。PR 的 CI 仍会重新生成索引、导出和校验整合包。 [构建与发布工作流](.github/workflows/release.yml)
+- 改动清单、配置、导出脚本或其他随包分发的文件时，在仓库根目录运行下列命令。提交前核对索引差异。
+
+```sh
+mkdir -p dist
+packwiz refresh
+packwiz modrinth export --restrictDomains=false -o dist/BlockSpaceProgram.mrpack
+python3 scripts/verify_mrpack.py dist/BlockSpaceProgram.mrpack
+```
+
+- 当前清单含 CurseForge CDN 地址。仅为 GitHub 分发和本地导入关闭导出时的域名限制，必须用校验脚本核对下载源、哈希、运行端和覆盖文件。不要把这个包上传到 Modrinth。将来选定 CurseForge 作为发布平台时，另用 `packwiz curseforge export` 导出。任何格式都不得把第三方 JAR 放进 `overrides/`。
+
+影响游戏的改动还要在游戏内验证。
+
+- 在全新的 Prism 实例中导入导出的 `.mrpack`，客户端能启动并进入世界，日志中没有缺失依赖或版本冲突的报错。
 - 涉及服务端的改动在专用服上实测。运行端标为 `client` 的模组不能出现在服务端。
 - 写明实测环境：整合包的版本或提交，以及 Minecraft、NeoForge 和相关模组的版本。
 - 涉及存档的改动，须完整重启服务器后再核对一遍。
@@ -121,7 +134,7 @@ Closes #<编号>
 - 实测环境、场景和导出结果
 ```
 
-- 提交 PR 前，在 issue 中勾选已完成的任务和验收项，并追加「验收记录」一节，写明实测环境、结果和 PR 链接。
+- 创建 PR 后，在关联 issue 中勾选已完成的任务和已实测通过的验收项。追加或更新「验收记录」，写明实测环境、结果和 PR 链接。没有关联 issue 时省略 `Closes` 行和回填步骤。
 - 不要自己合并 PR，由维护者合并。
 
 ### 文档
