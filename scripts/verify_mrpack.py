@@ -13,6 +13,7 @@ import zipfile
 
 ALLOWED_HOSTS = {"cdn.modrinth.com", "github.com", "raw.githubusercontent.com", "gitlab.com"}
 CURSEFORGE_DOWNLOAD_HOSTS = {"edge.forgecdn.net", "mediafilez.forgecdn.net"}
+HASH_LENGTHS = {"sha1": 40, "sha512": 128}
 
 
 def require(condition, message):
@@ -74,11 +75,13 @@ def verify(archive, repo):
             require(host.scheme == "https" and host.netloc in ALLOWED_HOSTS, f"下载地址不在白名单：{path}")
         require([unquote(url)] == [unquote(value) for value in item["downloads"]], f"下载地址不符：{path}")
         require(item["fileSize"] > 0, f"模组大小无效：{path}")
-        for algo, length in (("sha1", 40), ("sha512", 128)):
+        source_algo = download.get("hash-format")
+        require(isinstance(source_algo, str) and source_algo in HASH_LENGTHS, f"不支持的清单哈希算法：{path}")
+        for algo, length in HASH_LENGTHS.items():
             digest = item["hashes"].get(algo, "")
-            require(re.fullmatch(r"[0-9a-f]+", digest) and len(digest) == length, f"{algo} 无效：{path}")
-            if download["hash-format"] == algo:
-                require(digest == download["hash"], f"哈希与清单不符：{path}")
+            require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]+", digest) and len(digest) == length,
+                    f"{algo} 无效：{path}")
+        require(item["hashes"][source_algo] == download["hash"], f"哈希与清单不符：{path}")
         side = mod["side"]
         require(side in {"both", "client", "server"}, f"模组运行端无效：{path}")
         mode = "optional" if mod.get("option", {}).get("optional") else "required"
