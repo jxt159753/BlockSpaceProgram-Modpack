@@ -44,6 +44,7 @@ jobs:
         env:
           PACK_FILE: ${{ steps.version.outputs.file }}
         run: |
+          python3 -m unittest discover -s scripts
           go install github.com/packwiz/packwiz@170b22d785959dda5876b54b7f16e1b807a57fb6
           packwiz="$(go env GOPATH)/bin/packwiz"
           "$packwiz" refresh
